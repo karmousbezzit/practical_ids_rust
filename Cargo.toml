@@ -13,6 +13,8 @@ include = ["src/**", "LICENSE", "README.md"]
 [features]
 default = []
 shuffled = ["dep:aes"]
+serde = ["dep:serde"]
 
 [dependencies]
 aes = { version = "0.8", optional = true }
+serde = { version = "1", optional = true, default-features = false }

@@ -622,6 +622,7 @@ macro_rules! kinds {
             }
 
             $crate::__shuffled!($name);
+            $crate::__serde!($name);
 
             impl ::core::fmt::Display for $name {
                 fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
@@ -671,5 +672,53 @@ macro_rules! __shuffled {
 #[doc(hidden)]
 #[macro_export]
 macro_rules! __shuffled {
+    ($name:ident) => {};
+}
+
+#[cfg(feature = "serde")]
+#[doc(hidden)]
+pub use serde as __serde_crate;
+
+#[cfg(feature = "serde")]
+#[doc(hidden)]
+#[macro_export]
+macro_rules! __serde {
+    ($name:ident) => {
+        impl $crate::__serde_crate::Serialize for $name {
+            fn serialize<S: $crate::__serde_crate::Serializer>(
+                &self,
+                serializer: S,
+            ) -> ::core::result::Result<S::Ok, S::Error> {
+                serializer.collect_str(self)
+            }
+        }
+
+        impl<'de> $crate::__serde_crate::Deserialize<'de> for $name {
+            fn deserialize<D: $crate::__serde_crate::Deserializer<'de>>(
+                deserializer: D,
+            ) -> ::core::result::Result<Self, D::Error> {
+                struct Visit;
+                impl<'de> $crate::__serde_crate::de::Visitor<'de> for Visit {
+                    type Value = $name;
+                    fn expecting(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+                        ::core::write!(f, "a {} ID", $name::KIND)
+                    }
+                    fn visit_str<E: $crate::__serde_crate::de::Error>(
+                        self,
+                        text: &str,
+                    ) -> ::core::result::Result<$name, E> {
+                        $name::read(text).map_err(E::custom)
+                    }
+                }
+                deserializer.deserialize_str(Visit)
+            }
+        }
+    };
+}
+
+#[cfg(not(feature = "serde"))]
+#[doc(hidden)]
+#[macro_export]
+macro_rules! __serde {
     ($name:ident) => {};
 }
