@@ -1,0 +1,11 @@
+[package]
+name = "practical_ids"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Practical IDs for Rust: IDs that people can read, copy and type without mistakes, and that code can't mix up."
+license = "MIT"
+authors = ["Houssem Lamti"]
+repository = "https://github.com/karmousbezzit/practical_ids_rust"
+readme = "README.md"
+include = ["src/**", "LICENSE", "README.md"]
