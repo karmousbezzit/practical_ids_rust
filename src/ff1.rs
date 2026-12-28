@@ -88,3 +88,52 @@ fn set_digits(out: &mut [u8], mut x: u128, radix: u32) {
         x /= radix as u128;
     }
 }
+
+#[cfg(test)]
+mod tests {
+    extern crate std;
+    use super::Ff1;
+    use std::{string::String, vec::Vec};
+
+    // Samples 7, 8 and 9 of NIST's FF1 examples, the ones with AES-256 (csrc.nist.gov, "FF1samples.pdf").
+    const KEY: &str = "2B7E151628AED2A6ABF7158809CF4F3CEF4359D8D580AA4F7F036D6F04FC6A94";
+    const DIGITS: &str = "0123456789abcdefghijklmnopqrstuvwxyz";
+
+    fn bytes(hex: &str) -> Vec<u8> {
+        (0..hex.len())
+            .step_by(2)
+            .map(|i| u8::from_str_radix(&hex[i..i + 2], 16).unwrap())
+            .collect()
+    }
+
+    fn run(radix: u32, tweak: &str, plain: &str) -> String {
+        let key: [u8; 32] = bytes(KEY).try_into().unwrap();
+        let mut digits: Vec<u8> = plain
+            .chars()
+            .map(|c| DIGITS.find(c).unwrap() as u8)
+            .collect();
+        Ff1::new(&key).encrypt(radix, &bytes(tweak), &mut digits);
+        digits
+            .iter()
+            .map(|&d| DIGITS.as_bytes()[d as usize] as char)
+            .collect()
+    }
+
+    #[test]
+    fn nist_sample_7() {
+        assert_eq!(run(10, "", "0123456789"), "6657667009");
+    }
+
+    #[test]
+    fn nist_sample_8() {
+        assert_eq!(run(10, "39383736353433323130", "0123456789"), "1001623463");
+    }
+
+    #[test]
+    fn nist_sample_9() {
+        assert_eq!(
+            run(36, "3737373770717273373737", "0123456789abcdefghi"),
+            "xs8a0azh2avyalyzuwd"
+        );
+    }
+}

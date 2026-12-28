@@ -1,0 +1,344 @@
+{
+ "about": "Examples that every implementation of Practical IDs must pass. Each entry gives the settings of one kind, then what reading a text or making the ID for a counter's number gives. The key below is for these examples only: never use it in a real system.",
+ "read": [
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "text": "CA_8RF3K",
+   "id": "CA_8RF3K"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "text": "ca_8rf3k",
+   "id": "CA_8RF3K"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "text": "CA8RF3K",
+   "id": "CA_8RF3K"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "text": " CA_8RF_3K ",
+   "id": "CA_8RF3K"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "text": "CA_8RF3N",
+   "error": "sign"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "text": "CU_8RF3K",
+   "error": "not this kind"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "text": "CA-8RF3K",
+   "error": "sign"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "text": "CA_1RF3K",
+   "error": "sign"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "text": "CA_8RF3",
+   "error": "width"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "text": "CA_8RF3KK",
+   "error": "width"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "text": "C",
+   "error": "not this kind"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "text": "",
+   "error": "not this kind"
+  },
+  {
+   "kind": "CA",
+   "set": "relaxed",
+   "width": 5,
+   "order": "inOrder",
+   "text": "CA_8RF3N",
+   "id": "CA_8RF3N"
+  },
+  {
+   "kind": "KY",
+   "set": "strict",
+   "width": 28,
+   "order": "random",
+   "text": "ky_k3k8e89gwx46kaf6hhwr9haj9v6j",
+   "id": "KY_K3K8E89_GWX46KA_F6HHWR9_HAJ9V6J"
+  },
+  {
+   "kind": "KY",
+   "set": "strict",
+   "width": 28,
+   "order": "random",
+   "text": "KY_K3K8E89_GWX46KA_F6HHWR9_HAJ9V6",
+   "error": "width"
+  }
+ ],
+ "make": [
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "number": 1,
+   "id": "CA_43333"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "number": 2,
+   "id": "CA_43334"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "number": 22,
+   "id": "CA_43343"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "number": 1000001,
+   "id": "CA_C6YK4"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "number": 3889620,
+   "id": "CA_YYYYY"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "number": 3889621,
+   "error": "used up"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "number": 2996,
+   "skipped": "CA_43CUM",
+   "because": "CUM"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "number": 3559,
+   "skipped": "CA_43F4G",
+   "because": "FAG"
+  },
+  {
+   "kind": "AU",
+   "set": "strict",
+   "width": 5,
+   "order": "inOrder",
+   "number": 1555849,
+   "skipped": "AU_G3333",
+   "because": "date"
+  },
+  {
+   "kind": "AU",
+   "set": "relaxed",
+   "width": 5,
+   "order": "inOrder",
+   "number": 4569761,
+   "id": "AU_G3333"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 7,
+   "order": "inOrder",
+   "number": 1,
+   "id": "CA_4333333"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 12,
+   "order": "inOrder",
+   "number": 1,
+   "id": "CA_433333_333333"
+  },
+  {
+   "kind": "CA",
+   "set": "strict",
+   "width": 28,
+   "order": "inOrder",
+   "number": 1,
+   "id": "CA_4333333_3333333_3333333_3333333"
+  },
+  {
+   "kind": "CA",
+   "set": "relaxed",
+   "width": 5,
+   "order": "shuffled",
+   "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "number": 1,
+   "id": "CA_PWJN8"
+  },
+  {
+   "kind": "CA",
+   "set": "relaxed",
+   "width": 5,
+   "order": "shuffled",
+   "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "number": 2,
+   "id": "CA_PXUXC"
+  },
+  {
+   "kind": "CA",
+   "set": "relaxed",
+   "width": 5,
+   "order": "shuffled",
+   "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "number": 3,
+   "id": "CA_UVQXE"
+  },
+  {
+   "kind": "CA",
+   "set": "relaxed",
+   "width": 5,
+   "order": "shuffled",
+   "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "number": 11881376,
+   "id": "CA_EV9HC"
+  },
+  {
+   "kind": "CA",
+   "set": "relaxed",
+   "width": 5,
+   "order": "shuffled",
+   "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "number": 11881377,
+   "error": "used up"
+  },
+  {
+   "kind": "CA",
+   "set": "relaxed",
+   "width": 5,
+   "order": "shuffled",
+   "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "number": 121,
+   "skipped": "CA_PBFCK",
+   "because": "FCK"
+  },
+  {
+   "kind": "CA",
+   "set": "relaxed",
+   "width": 5,
+   "order": "shuffled",
+   "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "number": 169,
+   "skipped": "CA_C4QMX",
+   "because": "CACA"
+  },
+  {
+   "kind": "CU",
+   "set": "strict",
+   "width": 5,
+   "order": "shuffled",
+   "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "number": 1,
+   "id": "CU_X9Y64"
+  },
+  {
+   "kind": "CU",
+   "set": "strict",
+   "width": 5,
+   "order": "shuffled",
+   "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "number": 2,
+   "id": "CU_9C8JR"
+  },
+  {
+   "kind": "CU",
+   "set": "strict",
+   "width": 5,
+   "order": "shuffled",
+   "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "number": 3,
+   "id": "CU_Q63H9"
+  },
+  {
+   "kind": "CU",
+   "set": "strict",
+   "width": 8,
+   "order": "shuffled",
+   "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "number": 1,
+   "id": "CU_UUYJGWH4"
+  },
+  {
+   "kind": "CU",
+   "set": "strict",
+   "width": 8,
+   "order": "shuffled",
+   "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "number": 2,
+   "id": "CU_VU84Q9M3"
+  }
+ ]
+}
