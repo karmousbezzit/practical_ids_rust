@@ -1,6 +1,8 @@
 #![no_std]
 
 mod blocklists;
+#[cfg(feature = "shuffled")]
+mod ff1;
 mod signs;
 
 use core::fmt;
@@ -405,6 +407,36 @@ pub fn make_in_order(
     }
 }
 
+/// Makes a shuffled ID from the counter's numbers, asking again when one is blocked.
+#[cfg(feature = "shuffled")]
+pub fn make_shuffled(
+    settings: &Settings,
+    key: &[u8; 32],
+    mut next: impl FnMut() -> u64,
+) -> Result<Body, MakeError> {
+    expect_order(settings, Order::Shuffled)?;
+    let cipher = ff1::Ff1::new(key);
+    let signs = settings.signs().as_bytes();
+    loop {
+        let place = place(settings, next())?;
+        let plain = from_value(settings, place);
+        let mut digits = [0u8; MAX_WIDTH];
+        for (d, s) in digits.iter_mut().zip(plain.as_bytes()) {
+            *d = signs.iter().position(|x| x == s).unwrap_or(0) as u8;
+        }
+        let digits = &mut digits[..settings.width];
+        cipher.encrypt(signs.len() as u32, settings.kind.as_bytes(), digits);
+        let mut out = [0u8; MAX_WIDTH];
+        for (o, &d) in out.iter_mut().zip(digits.iter()) {
+            *o = signs[d as usize];
+        }
+        let body = Body::new(&out[..settings.width]);
+        if !is_blocked(settings, &body) {
+            return Ok(body);
+        }
+    }
+}
+
 /// Bytes asked for each round by `random_from`: twice the width.
 pub const RANDOM_ROUND_BYTES: usize = 2 * RANDOM_WIDTH;
 
@@ -589,6 +621,7 @@ macro_rules! kinds {
                 }
             }
 
+            $crate::__shuffled!($name);
 
             impl ::core::fmt::Display for $name {
                 fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
@@ -615,4 +648,28 @@ macro_rules! kinds {
             $crate::check_kinds(&[ $( $name::KIND, )+ $( $( $old, )+ )? ]);
         };
     };
+}
+
+#[cfg(feature = "shuffled")]
+#[doc(hidden)]
+#[macro_export]
+macro_rules! __shuffled {
+    ($name:ident) => {
+        impl $name {
+            /// For shuffled kinds: `key` is 32 bytes that never change, `next` gives the counter's next number, from 1.
+            pub fn make_shuffled(
+                key: &[u8; 32],
+                next: impl FnMut() -> u64,
+            ) -> ::core::result::Result<Self, $crate::MakeError> {
+                $crate::make_shuffled(&Self::SETTINGS, key, next).map($name)
+            }
+        }
+    };
+}
+
+#[cfg(not(feature = "shuffled"))]
+#[doc(hidden)]
+#[macro_export]
+macro_rules! __shuffled {
+    ($name:ident) => {};
 }

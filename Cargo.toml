@@ -9,3 +9,10 @@ authors = ["Houssem Lamti"]
 repository = "https://github.com/karmousbezzit/practical_ids_rust"
 readme = "README.md"
 include = ["src/**", "LICENSE", "README.md"]
+
+[features]
+default = []
+shuffled = ["dep:aes"]
+
+[dependencies]
+aes = { version = "0.8", optional = true }
